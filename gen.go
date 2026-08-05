@@ -23,7 +23,7 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/bojanz/currency"
+	"github.com/sam-rba/currency"
 )
 
 const assetDir = "raw"

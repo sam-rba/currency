@@ -5,7 +5,7 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/bojanz/currency"
+	"github.com/sam-rba/currency"
 )
 
 var result currency.Amount

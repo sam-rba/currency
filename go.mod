@@ -1,4 +1,4 @@
-module github.com/bojanz/currency
+module github.com/sam-rba/currency
 
 go 1.18
 
