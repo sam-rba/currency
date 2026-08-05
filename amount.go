@@ -105,9 +105,16 @@ func NewAmountFromInt64(n int64, currencyCode string) (Amount, error) {
 	return Amount{number, currencyCode}, nil
 }
 
-// Number returns the number as a numeric string.
-func (a Amount) Number() string {
-	return a.number.String()
+// Number returns a copy of the number as an arbitrary-precision decimal.
+func (a Amount) Number() *apd.Decimal {
+	// Return a pointer because nearly all [apd.Decimal] methods take a
+	// pointer receiver. This way the methods can be called directly on
+	// the return value without assigning to a temporary variable: e.g.,
+	// a.Number().String() works.
+
+	n := new(apd.Decimal)
+	*n = a.number
+	return n
 }
 
 // CurrencyCode returns the currency code.
@@ -117,7 +124,7 @@ func (a Amount) CurrencyCode() string {
 
 // String returns the string representation of a.
 func (a Amount) String() string {
-	return a.Number() + " " + a.CurrencyCode()
+	return a.Number().String() + " " + a.CurrencyCode()
 }
 
 // BigInt returns a in minor units, as a big.Int.
@@ -280,7 +287,7 @@ func (a Amount) IsZero() bool {
 func (a Amount) MarshalBinary() ([]byte, error) {
 	buf := bytes.Buffer{}
 	buf.WriteString(a.CurrencyCode())
-	buf.WriteString(a.Number())
+	buf.WriteString(a.Number().String())
 
 	return buf.Bytes(), nil
 }
@@ -311,7 +318,7 @@ func (a Amount) MarshalJSON() ([]byte, error) {
 		Number       string `json:"number"`
 		CurrencyCode string `json:"currency"`
 	}{
-		Number:       a.Number(),
+		Number:       a.Number().String(),
 		CurrencyCode: a.CurrencyCode(),
 	})
 }

@@ -44,8 +44,8 @@ func TestNewAmount(t *testing.T) {
 	if err != nil {
 		t.Errorf("unexpected error %v", err)
 	}
-	if a.Number() != "10.99" {
-		t.Errorf("got %v, want 10.99", a.Number())
+	if a.Number().String() != "10.99" {
+		t.Errorf("got %v, want 10.99", a.Number().String())
 	}
 	if a.CurrencyCode() != "USD" {
 		t.Errorf("got %v, want USD", a.CurrencyCode())
@@ -102,8 +102,8 @@ func TestNewAmountFromBigInt(t *testing.T) {
 			if err != nil {
 				t.Errorf("unexpected error %v", err)
 			}
-			if a.Number() != tt.wantNumber {
-				t.Errorf("got %v, want %v", a.Number(), tt.wantNumber)
+			if a.Number().String() != tt.wantNumber {
+				t.Errorf("got %v, want %v", a.Number().String(), tt.wantNumber)
 			}
 			if a.CurrencyCode() != tt.currencyCode {
 				t.Errorf("got %v, want %v", a.CurrencyCode(), tt.currencyCode)
@@ -142,8 +142,8 @@ func TestNewAmountFromInt64(t *testing.T) {
 			if err != nil {
 				t.Errorf("unexpected error %v", err)
 			}
-			if a.Number() != tt.wantNumber {
-				t.Errorf("got %v, want %v", a.Number(), tt.wantNumber)
+			if a.Number().String() != tt.wantNumber {
+				t.Errorf("got %v, want %v", a.Number().String(), tt.wantNumber)
 			}
 			if a.CurrencyCode() != tt.currencyCode {
 				t.Errorf("got %v, want %v", a.CurrencyCode(), tt.currencyCode)
@@ -177,8 +177,8 @@ func TestAmount_BigInt(t *testing.T) {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}
 			// Confirm that a is unchanged.
-			if a.Number() != tt.number {
-				t.Errorf("got %v, want %v", a.Number(), tt.number)
+			if a.Number().String() != tt.number {
+				t.Errorf("got %v, want %v", a.Number().String(), tt.number)
 			}
 		})
 	}
@@ -216,8 +216,8 @@ func TestAmount_Int64(t *testing.T) {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}
 			// Confirm that a is unchanged.
-			if a.Number() != tt.number {
-				t.Errorf("got %v, want %v", a.Number(), tt.number)
+			if a.Number().String() != tt.number {
+				t.Errorf("got %v, want %v", a.Number().String(), tt.number)
 			}
 		})
 	}
@@ -499,12 +499,12 @@ func TestAmount_Round(t *testing.T) {
 		t.Run("", func(t *testing.T) {
 			a, _ := currency.NewAmount(tt.number, tt.currencyCode)
 			b := a.Round()
-			if b.Number() != tt.want {
-				t.Errorf("got %v, want %v", b.Number(), tt.want)
+			if b.Number().String() != tt.want {
+				t.Errorf("got %v, want %v", b.Number().String(), tt.want)
 			}
 			// Confirm that a is unchanged.
-			if a.Number() != tt.number {
-				t.Errorf("got %v, want %v", a.Number(), tt.number)
+			if a.Number().String() != tt.number {
+				t.Errorf("got %v, want %v", a.Number().String(), tt.number)
 			}
 		})
 	}
@@ -576,12 +576,12 @@ func TestAmount_RoundTo(t *testing.T) {
 		t.Run("", func(t *testing.T) {
 			a, _ := currency.NewAmount(tt.number, "USD")
 			b := a.RoundTo(tt.digits, tt.mode)
-			if b.Number() != tt.want {
-				t.Errorf("got %v, want %v", b.Number(), tt.want)
+			if b.Number().String() != tt.want {
+				t.Errorf("got %v, want %v", b.Number().String(), tt.want)
 			}
 			// Confirm that a is unchanged.
-			if a.Number() != tt.number {
-				t.Errorf("got %v, want %v", a.Number(), tt.number)
+			if a.Number().String() != tt.number {
+				t.Errorf("got %v, want %v", a.Number().String(), tt.number)
 			}
 		})
 	}
@@ -781,8 +781,8 @@ func TestAmount_UnmarshalBinary(t *testing.T) {
 	if err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}
-	if a.Number() != "3.45" {
-		t.Errorf("got %v, want 3.45", a.Number())
+	if a.Number().String() != "3.45" {
+		t.Errorf("got %v, want 3.45", a.Number().String())
 	}
 	if a.CurrencyCode() != "USD" {
 		t.Errorf("got %v, want USD", a.CurrencyCode())
@@ -837,7 +837,7 @@ func TestAmount_UnmarshalJSON(t *testing.T) {
 	if err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}
-	if unmarshalled.Number() != "3.45" {
+	if unmarshalled.Number().String() != "3.45" {
 		t.Errorf("got %v, want 3.45", unmarshalled.Number())
 	}
 	if unmarshalled.CurrencyCode() != "USD" {
@@ -863,7 +863,7 @@ func TestAmount_UnmarshalJSON(t *testing.T) {
 	if err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}
-	if unmarshalled.Number() != "3.45" {
+	if unmarshalled.Number().String() != "3.45" {
 		t.Errorf("got %v, want 3.45", unmarshalled.Number())
 	}
 	if unmarshalled.CurrencyCode() != "USD" {
@@ -914,8 +914,8 @@ func TestAmount_Scan(t *testing.T) {
 		t.Run("", func(t *testing.T) {
 			var a currency.Amount
 			err := a.Scan(tt.src)
-			if a.Number() != tt.wantNumber {
-				t.Errorf("number: got %v, want %v", a.Number(), tt.wantNumber)
+			if a.Number().String() != tt.wantNumber {
+				t.Errorf("number: got %v, want %v", a.Number().String(), tt.wantNumber)
 			}
 			if a.CurrencyCode() != tt.wantCurrencyCode {
 				t.Errorf("currency code: got %v, want %v", a.CurrencyCode(), tt.wantCurrencyCode)

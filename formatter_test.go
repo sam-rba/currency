@@ -376,7 +376,7 @@ func TestFormatter_Parse(t *testing.T) {
 			if err != nil {
 				t.Errorf("unexpected error: %v", err)
 			}
-			if got.Number() != tt.want {
+			if got.Number().String() != tt.want {
 				t.Errorf("got %v, want %v", got, tt.want)
 			}
 			if got.CurrencyCode() != tt.currencyCode {

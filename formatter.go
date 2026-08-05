@@ -196,7 +196,7 @@ func (f *Formatter) formatNumber(amount Amount) string {
 		maxDigits, _ = GetDigits(amount.CurrencyCode())
 	}
 	amount = amount.RoundTo(maxDigits, f.RoundingMode)
-	numberParts := strings.Split(amount.Number(), ".")
+	numberParts := strings.Split(amount.Number().String(), ".")
 	majorDigits := f.groupMajorDigits(numberParts[0])
 	minorDigits := ""
 	if len(numberParts) == 2 {
